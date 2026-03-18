@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VibeCart - Checkout</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+    }
+
+    header {
+      background: #222;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 12px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #ff7e5f;
+    }
+
+    .checkout-container {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .checkout-container h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    form label {
+      display: block;
+      margin: 12px 0 5px;
+      font-weight: bold;
+      color: #444;
+    }
+
+    form input, form textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    textarea {
+      resize: none;
+    }
+
+    .order-summary {
+      margin-top: 20px;
+      padding: 15px;
+      background: #f9f9f9;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+
+    .order-summary h3 {
+      margin-top: 0;
+      color: #333;
+    }
+
+    .order-summary ul {
+      padding-left: 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #ff7e5f;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      margin-top: 20px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: bold;
+      border: none;
+    }
+
+    .btn:hover {
+      background: #e86b50;
+    }
+
+    footer {
+      background: #222;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>VibeCart</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="product.html">Products</a>
+    <a href="cart.html">Cart</a>
+    <a href="orders.html">Orders</a>
+    <a href="profile.html">Profile</a>
+    <a href="login.html">Login</a>
+    <a href="signup.html">Signup</a>
+    <a href="admin-orders.html">Admin</a>
+  </nav>
+</header>
+
+<div class="checkout-container">
+  <h2>Checkout</h2>
+  <form id="checkout-form">
+    <label for="name">Full Name</label>
+    <input type="text" id="name" required>
+
+    <label for="address">Shipping Address</label>
+    <textarea id="address" rows="3" required></textarea>
+
+    <label for="payment">Payment Method</label>
+    <input type="text" id="payment" placeholder="e.g. Credit Card / UPI" required>
+
+    <div class="order-summary">
+      <h3>Order Summary</h3>
+      <ul id="order-items"></ul>
+      <p><strong>Total: $<span id="order-total">0.00</span></strong></p>
+    </div>
+
+    <button type="submit" class="btn">Place Order</button>
+  </form>
+</div>
+
+<footer>
+  <p>© 2025 VibeCart. All rights reserved.</p>
+</footer>
+
+<script>
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const orderItems = document.getElementById("order-items");
+  const orderTotal = document.getElementById("order-total");
+
+  let total = 0;
+  if(cart.length === 0){
+    orderItems.innerHTML = "<li>Your cart is empty!</li>";
+  } else {
+    cart.forEach(item => {
+      const li = document.createElement("li");
+      li.textContent = `${item.name} × ${item.qty} - $${(item.price*item.qty).toFixed(2)}`;
+      orderItems.appendChild(li);
+      total += item.price*item.qty;
+    });
+  }
+  orderTotal.textContent = total.toFixed(2);
+
+  document.getElementById("checkout-form").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    if(cart.length === 0){
+      alert("Your cart is empty!");
+      return;
+    }
+
+    const name = document.getElementById("name").value;
+    const address = document.getElementById("address").value;
+    const payment = document.getElementById("payment").value;
+
+    let orders = JSON.parse(localStorage.getItem("orders")) || [];
+    const newOrder = {
+      id: orders.length + 1,
+      name,
+      address,
+      payment,
+      items: cart,
+      total,
+      date: new Date().toLocaleDateString(),
+      status: "Pending"
+    };
+
+    orders.push(newOrder);
+    localStorage.setItem("orders", JSON.stringify(orders));
+    localStorage.removeItem("cart");
+
+    alert("✅ Order placed successfully!");
+    window.location.href = "orders.html";
+  });
+</script>
+
+</body>
+</html>

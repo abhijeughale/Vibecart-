@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VibeCart - Your Online Store</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+    }
+
+    /* Header with Dropdown */
+    header {
+      background: #222;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+    }
+
+    nav a, .dropbtn {
+      color: white;
+      margin: 0 12px;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+
+    nav a:hover, .dropdown:hover .dropbtn {
+      color: #ff7e5f;
+    }
+
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #222;
+      min-width: 160px;
+      border-radius: 6px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      z-index: 1;
+    }
+
+    .dropdown-content a {
+      color: white;
+      padding: 12px 16px;
+      text-decoration: none;
+      display: block;
+      font-weight: normal;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #ff7e5f;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 120px 20px;
+      background: url("https://images.unsplash.com/photo-1523275335684-37898b6baf30") no-repeat center center/cover;
+      color: white;
+    }
+
+    .hero h2 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.6);
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 25px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+    }
+
+    .hero button {
+      padding: 12px 25px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 5px;
+      background: #ff7e5f;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .hero button:hover {
+      background: #feb47b;
+    }
+
+    /* Section styling */
+    section {
+      margin: 40px auto;
+      padding: 20px;
+      max-width: 1100px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    section h3 {
+      margin-bottom: 20px;
+      color: #222;
+    }
+
+    /* Categories grid */
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 20px;
+      text-align: center;
+    }
+
+    .categories div {
+      background: #f9f9f9;
+      padding: 15px;
+      border-radius: 10px;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .categories div:hover {
+      background: #ff7e5f;
+      color: white;
+      transform: scale(1.05);
+    }
+
+    /* Offers */
+    .offers {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+    }
+
+    .offers img {
+      height: 180px;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+
+    /* Products grid */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      border: 1px solid #ddd;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      transition: 0.3s;
+      background: #fafafa;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      border-color: #ff7e5f;
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      margin-bottom: 10px;
+    }
+
+    .product-card h4 {
+      margin: 10px 0;
+    }
+
+    .product-card p {
+      color: green;
+      font-weight: bold;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 15px;
+      background: #222;
+      color: white;
+      border-radius: 6px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #ff7e5f;
+    }
+
+    /* Quick Links Section */
+    .quick-links {
+      text-align: center;
+      margin: 40px auto;
+      padding: 20px;
+      max-width: 1000px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .quick-links h3 {
+      margin-bottom: 20px;
+    }
+
+    .quick-links a {
+      display: inline-block;
+      margin: 10px;
+      padding: 12px 20px;
+      background: #222;
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .quick-links a:hover {
+      background: #ff7e5f;
+    }
+
+    /* Footer */
+    footer {
+      background: #222;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    /* Chatbox */
+    .chatbox-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #ff7e5f;
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+
+    .chatbox {
+      position: fixed;
+      bottom: 80px;
+      right: 20px;
+      width: 280px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      display: none;
+      flex-direction: column;
+    }
+
+    .chatbox-header {
+      background: #222;
+      color: white;
+      padding: 10px;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .chatbox-messages {
+      padding: 10px;
+      height: 200px;
+      overflow-y: auto;
+      font-size: 14px;
+    }
+
+    .chatbox-input {
+      display: flex;
+      border-top: 1px solid #ddd;
+    }
+
+    .chatbox-input input {
+      flex: 1;
+      border: none;
+      padding: 8px;
+    }
+
+    .chatbox-input button {
+      background: #ff7e5f;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>VibeCart</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="product.html">Products</a>
+      <a href="cart.html">Cart</a>
+      <a href="profile.html">Profile</a>
+
+      <div class="dropdown">
+        <a href="javascript:void(0)" class="dropbtn">Others ▼</a>
+        <div class="dropdown-content">
+          <a href="login.html">Login</a>
+          <a href="signup.html">Signup</a>
+          <a href="checkout.html">Checkout</a>
+          <a href="orders.html">Orders</a>
+          <a href="forget-password.html">Forgot Password</a>
+          <a href="admin-orders.html">Admin</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h2>Welcome to VibeCart</h2>
+    <p>Discover the best deals on top products today!</p>
+    <button onclick="window.location.href='product.html'">Shop Now</button>
+  </section>
+
+  <!-- Categories Section -->
+  <section>
+    <h3>Shop by Categories</h3>
+    <div class="categories">
+      <div>📱 Mobiles</div>
+      <div>💻 Laptops</div>
+      <div>👕 Fashion</div>
+      <div>🥦 Grocery</div>
+      <div>🎧 Accessories</div>
+    </div>
+  </section>
+
+  <!-- Offers Section -->
+  <section>
+    <h3>Top Offers</h3>
+    <div class="offers">
+     <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=800&q=80" alt="Big Sale">
+
+<img src="https://images.unsplash.com/photo-1607083206968-13611e3d76db?auto=format&fit=crop&w=800&q=80" alt="Discount Offer">
+
+<img src="https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=800&q=80" alt="Shopping Deal">
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section>
+    <h3>Featured Products</h3>
+    <div class="products">
+      <div class="product-card">
+         <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=300&q=80" alt="Smartphone">
+        <h4>Smartphone X</h4>
+        <p>₹15,999</p>
+        <a href="cart.html" class="btn">Add to Cart</a>
+      </div>
+      <div class="product-card">
+       <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=300&q=80" alt="Laptop">
+        <h4>Laptop Pro</h4>
+        <p>₹55,999</p>
+        <a href="cart.html" class="btn">Add to Cart</a>
+      </div>
+      <div class="product-card">
+       <img src="https://images.unsplash.com/photo-1518441902110-4a0b3e7a3b5d?auto=format&fit=crop&w=300&q=80" alt="Smart Watch">
+        <h4>Smart Watch</h4>
+        <p>₹4,999</p>
+        <a href="cart.html" class="btn">Add to Cart</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Links Section -->
+  <div class="quick-links">
+    <h3>Explore VibeCart</h3>
+    <a href="product.html">🛍 Products</a>
+    <a href="cart.html">🛒 Cart</a>
+    <a href="checkout.html">💳 Checkout</a>
+    <a href="orders.html">📦 Order History</a>
+    <a href="profile.html">👤 Profile</a>
+    <a href="login.html">🔑 Login</a>
+    <a href="signup.html">✍️ Signup</a>
+    <a href="forget-password.html">❓ Forgot Password</a>
+    <a href="admin-orders.html">⚙️ Admin Panel</a>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 VibeCart. All rights reserved.</p>
+  </footer>
+
+  <!-- Chatbox -->
+  <button class="chatbox-btn" onclick="toggleChat()">💬</button>
+  <div class="chatbox" id="chatbox">
+    <div class="chatbox-header">VibeCart Chat</div>
+    <div class="chatbox-messages" id="chat-messages"></div>
+    <div class="chatbox-input">
+      <input type="text" id="chat-input" placeholder="Type a message...">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    function toggleChat() {
+      const chatbox = document.getElementById("chatbox");
+      chatbox.style.display = chatbox.style.display === "flex" ? "none" : "flex";
+    }
+
+    function sendMessage() {
+      const input = document.getElementById("chat-input");
+      const messages = document.getElementById("chat-messages");
+
+      if (input.value.trim() === "") return;
+
+      let msg = document.createElement("div");
+      msg.textContent = "You: " + input.value;
+      messages.appendChild(msg);
+
+      let bot = document.createElement("div");
+      bot.textContent = "Bot: Thanks for your message! We'll assist you shortly.";
+      messages.appendChild(bot);
+
+      input.value = "";
+      messages.scrollTop = messages.scrollHeight;
+    }
+  </script>
+</body>
+</html>

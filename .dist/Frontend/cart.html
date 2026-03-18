@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VibeCart - Cart</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+    }
+
+    /* Header */
+    header {
+      background: #222;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 12px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #ff7e5f;
+    }
+
+    /* Cart Container */
+    .cart-container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 12px;
+      border: 1px solid #ddd;
+      text-align: center;
+    }
+
+    th {
+      background: #ff7e5f;
+      color: white;
+    }
+
+    td img {
+      width: 80px;
+      border-radius: 6px;
+    }
+
+    input[type="number"] {
+      width: 60px;
+      padding: 5px;
+      text-align: center;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    .btn {
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: none;
+      background: #222;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #444;
+    }
+
+    .checkout-btn {
+      margin-top: 20px;
+      display: inline-block;
+      padding: 12px 20px;
+      background: #ff7e5f;
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .checkout-btn:hover {
+      background: #e86b50;
+    }
+
+    footer {
+      background: #222;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>VibeCart</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="product.html">Products</a>
+      <a href="cart.html">Cart</a>
+      <a href="checkout.html">Checkout</a>
+      <a href="orders.html">Orders</a>
+      <a href="profile.html">Profile</a>
+      <a href="login.html">Login</a>
+      <a href="signup.html">Signup</a>
+      <a href="admin-orders.html">Admin</a>
+    </nav>
+  </header>
+
+  <!-- Cart Section -->
+  <div class="cart-container">
+    <h2>My Cart</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Name</th>
+          <th>Price ($)</th>
+          <th>Quantity</th>
+          <th>Total ($)</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="cart-body"></tbody>
+    </table>
+    <h3 id="cart-total" style="text-align:right; margin-top: 20px;">Total: $0.00</h3>
+    <div style="text-align:right;">
+      <a href="checkout.html" class="checkout-btn" id="checkout-btn">Proceed to Checkout</a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 VibeCart. All rights reserved.</p>
+  </footer>
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const cartBody = document.getElementById("cart-body");
+    const cartTotalEl = document.getElementById("cart-total");
+
+    function renderCart() {
+      cartBody.innerHTML = "";
+      if(cart.length === 0){
+        cartBody.innerHTML = "<tr><td colspan='6'>Your cart is empty!</td></tr>";
+        cartTotalEl.textContent = "Total: $0.00";
+        document.getElementById("checkout-btn").style.display = "none";
+        return;
+      }
+
+      let total = 0;
+      cart.forEach((item, index) => {
+        let row = document.createElement("tr");
+        let itemTotal = (item.price * item.qty).toFixed(2);
+        total += parseFloat(itemTotal);
+        row.innerHTML = `
+          <td><img src="${item.img}" alt="${item.name}"></td>
+          <td>${item.name}</td>
+          <td>${item.price.toFixed(2)}</td>
+          <td><input type="number" min="1" value="${item.qty}" onchange="updateQty(${index}, this.value)"></td>
+          <td>${itemTotal}</td>
+          <td><button class="btn" onclick="removeItem(${index})">Remove</button></td>
+        `;
+        cartBody.appendChild(row);
+      });
+      cartTotalEl.textContent = "Total: $" + total.toFixed(2);
+      document.getElementById("checkout-btn").style.display = "inline-block";
+    }
+
+    function updateQty(index, qty){
+      cart[index].qty = parseInt(qty);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      renderCart();
+    }
+
+    function removeItem(index){
+      cart.splice(index, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      renderCart();
+    }
+
+    renderCart();
+  </script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VibeCart - Products</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+    }
+
+    /* Header */
+    header {
+      background: #222;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 12px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #ff7e5f;
+    }
+
+    /* Search Bar */
+    .search-bar {
+      text-align: center;
+      margin: 30px 0;
+    }
+
+    .search-bar input {
+      width: 60%;
+      padding: 12px;
+      border-radius: 25px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+
+    .search-bar button {
+      padding: 12px 20px;
+      margin-left: 10px;
+      border: none;
+      border-radius: 25px;
+      background: #222;
+      color: white;
+      cursor: pointer;
+    }
+
+    .search-bar button:hover {
+      background: #444;
+    }
+
+    /* Product Section */
+    .products {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .product-card {
+      background: #fff;
+      margin: 15px;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+      text-align: center;
+      width: 250px;
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .product-card img {
+      width: 100%;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    .product-card h3 {
+      margin: 10px 0;
+    }
+
+    .product-card p {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .product-card button {
+      padding: 8px 15px;
+      border: none;
+      border-radius: 5px;
+      background: #222;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .product-card button:hover {
+      background: #444;
+    }
+
+    /* Footer */
+    footer {
+      background: #222;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>VibeCart</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="product.html">Products</a>
+      <a href="cart.html">Cart</a>
+      <a href="checkout.html">Checkout</a>
+      <a href="orders.html">Orders</a>
+      <a href="profile.html">Profile</a>
+      <a href="login.html">Login</a>
+      <a href="signup.html">Signup</a>
+      <a href="admin-orders.html">Admin</a>
+    </nav>
+  </header>
+
+  <!-- Search Bar -->
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search for products...">
+  </div>
+
+  <!-- Product Section -->
+  <section class="products" id="productsContainer"></section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 VibeCart. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Sample product data
+    const products = [
+      {id: 1, name: "Smartphone", price: 299, img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9"},
+      {id: 2, name: "Headphones", price: 79, img: "https://images.unsplash.com/photo-1512499617640-c2f999018b72"},
+      {id: 3, name: "Laptop", price: 899, img: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f"},
+      {id: 4, name: "Sports Shoes", price: 49, img: "https://images.unsplash.com/photo-1571687949920-d54f25bfc38a"},
+      {id: 5, name: "Smartwatch", price: 199, img: "https://images.unsplash.com/photo-1539884224581-45d0d9bdfb23"},
+      {id: 6, name: "Backpack", price: 39, img: "https://images.unsplash.com/photo-1593032465176-38b121af940c"}
+    ];
+
+    const productsContainer = document.getElementById("productsContainer");
+    const searchInput = document.getElementById("searchInput");
+
+    // Render products
+    function renderProducts(filteredProducts) {
+      productsContainer.innerHTML = "";
+      filteredProducts.forEach(product => {
+        const card = document.createElement("div");
+        card.classList.add("product-card");
+        card.innerHTML = `
+          <img src="${product.img}" alt="${product.name}">
+          <h3>${product.name}</h3>
+          <p>$${product.price.toFixed(2)}</p>
+          <button onclick="addToCart(${product.id})">Add to Cart</button>
+        `;
+        productsContainer.appendChild(card);
+      });
+    }
+
+    // Add to Cart
+    function addToCart(productId) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const product = products.find(p => p.id === productId);
+
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({...product, qty: 1});
+      }
+
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(`${product.name} added to cart!`);
+    }
+
+    // Search functionality
+    searchInput.addEventListener("input", function() {
+      const query = this.value.toLowerCase();
+      const filtered = products.filter(product => product.name.toLowerCase().includes(query));
+      renderProducts(filtered);
+    });
+
+    // Initial render
+    renderProducts(products);
+  </script>
+</body>
+</html>
